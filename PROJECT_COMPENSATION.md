@@ -37,6 +37,7 @@ Donations and financial support are directed to:
 
 **Seasoned Christian Ministry Church**
 🌐 [www.seasonedchristianministrychurch.com](https://www.seasonedchristianministrychurch.com)
+💖 [GitHub Sponsors (@jpaul11-code)](https://github.com/sponsors/jpaul11-code) (configured in `.github/FUNDING.yml`)
 
 ---
 
