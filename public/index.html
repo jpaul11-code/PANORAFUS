@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Explore Scripture-centered studies, devotional prayer, and the PANORAFUS.AI global ministry network.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PANORAFUS.AI">
+  <title>PANORAFUS.AI — Global Scripture &amp; Ministry Network</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #182743;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #bdcbe0;
+      --accent: #fbbf55;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) 24px calc(32px + env(safe-area-inset-bottom));
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    header img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 2px 0 0;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .header-copy { flex: 1; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav a { color: var(--text); font-size: 0.9rem; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+      align-items: center;
+      gap: 56px;
+      padding: 78px 0;
+    }
+    .hero h2 {
+      max-width: 13ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: 1.08;
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .hero p { max-width: 55ch; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+    .primary-link {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #17213a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .primary-link:hover { background: #ffcf79; }
+    .hero-art {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      border: 1px solid #526487;
+      border-radius: 50% 50% 4px 4px;
+      background: #1e3a8a;
+    }
+    .hero-art img { width: min(60%, 210px); }
+    .reading { padding: 8px 0 36px; }
+    .reading h2 { font-size: 1.8rem; margin-bottom: 6px; }
+    .reading-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 24px; border-top: 1px solid var(--border); }
+    .reading-links a { padding: 20px 24px 20px 0; color: var(--text); text-decoration: none; }
+    .reading-links a:hover strong { color: var(--accent); }
+    .reading-links strong { display: block; color: var(--accent); font-size: 1.1rem; }
+    .reading-links span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .metric {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .card h2 { margin-top: 0; }
+    .card code { overflow-wrap: anywhere; }
+    .row input, .row select { min-width: 0; }
+    @media (max-width: 700px) {
+      body { padding-left: 18px; padding-right: 18px; }
+      header { flex-wrap: wrap; }
+      nav { width: 100%; gap: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 48px 0; }
+      .hero-art { min-height: 220px; }
+      .hero-art img { width: 150px; }
+      .reading-links { grid-template-columns: 1fr; }
+      .reading-links a { border-bottom: 1px solid var(--border); }
+      .row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/icons/icon.svg" alt="PANORAFUS.AI logo">
+      <div class="header-copy">
+        <h1>PANORAFUS.AI</h1>
+        <p class="subtitle">The Pivotal Head of the Global Network · Mobile PWA</p>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#reading">Read</a>
+        <a href="#directory">Directory</a>
+        <a href="#ask">Ask</a>
+      </nav>
+      <button id="install-btn" class="hidden" type="button">Install App</button>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-heading">
+      <div>
+        <h2 id="welcome-heading">The Word of God for all the globe.</h2>
+        <p>Explore Scripture-centered studies and devotional prayer from PANORAFUS.AI and Seasoned Christian Ministry Church.</p>
+        <div class="actions">
+          <a class="primary-link" href="#reading">Explore devotional reading</a>
+          <a href="#directory">Explore the global network &rarr;</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="/icons/icon.svg" alt="">
+      </div>
+    </section>
+
+    <section class="reading" id="reading" aria-labelledby="reading-heading">
+      <h2 id="reading-heading">Begin with the Word</h2>
+      <p class="muted">Read and reflect with these featured studies and prayers.</p>
+      <div class="reading-links">
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/BIBLICAL_ESCHATOLOGY.md">
+          <strong>Biblical Eschatology &rarr;</strong>
+          <span>Explore the study of the last things as revealed in Holy Scripture.</span>
+        </a>
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/DEVOTIONAL_PRAYER.md">
+          <strong>Devotional Prayer &rarr;</strong>
+          <span>Join in prayer and intercession for people around the world.</span>
+        </a>
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/LIFE_OF_JESUS_CHRIST.md">
+          <strong>The Life of Jesus Christ &rarr;</strong>
+          <span>Read about the life and works of Jesus Christ.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Global Network Reading · Open Public Access</h2>
+      <p class="muted">PAN (Father) · ORA (Son) · FUS (Holy Spirit) — all public reading, institution search, AI Q&amp;A, and feeds are open without login.</p>
+      <div class="grid" id="metrics-grid">
+        <div class="metric"><span class="muted">Active Regions</span><strong id="m-regions">—</strong></div>
+        <div class="metric"><span class="muted">Institutions</span><strong id="m-institutions">—</strong></div>
+        <div class="metric"><span class="muted">Docs Tracked</span><strong id="m-docs">—</strong></div>
+        <div class="metric"><span class="muted">Top Region</span><strong id="m-top">—</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>App Settings &amp; Language</h2>
+      <div class="row">
+        <select id="lang-select" aria-label="Language edition" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);">
+          <option value="en">🇺🇸 English (EN)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+          <option value="pt">🇵🇹 Português (PT)</option>
+          <option value="ar">🇸🇦 العربية (AR)</option>
+          <option value="zh">🇨🇳 中文简体 (ZH)</option>
+          <option value="hi">🇮🇳 हिन्दी (HI)</option>
+        </select>
+        <span class="muted" id="access-status" style="align-self:center;">Public Access: Enabled</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Visibility, Growth &amp; Membership Plans</h2>
+      <p class="muted">Grow global visibility through our syndication feeds and institution directory, or support PANORAFUS.AI through membership tiers and sponsorship.</p>
+      <ul id="plans-list"></ul>
+      <p class="muted" style="margin-top:10px;">
+        Feeds: <a href="/syndication/feed.json" style="color:var(--accent);">JSON Feed</a> ·
+        <a href="/syndication/feed.xml" style="color:var(--accent);">RSS Feed</a> ·
+        Support: <a href="https://github.com/sponsors/jpaul11-code" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Sponsors</a> ·
+        <a href="https://www.seasonedchristianministrychurch.com" target="_blank" rel="noopener" style="color:var(--accent);">Seasoned Christian Ministry Church</a>
+      </p>
+    </section>
+
+    <section class="card" id="directory">
+      <h2>Search Global Institutions</h2>
+      <form id="search-form" class="row">
+        <input id="search-input" type="search" placeholder="Search institutions, countries, or traditions..." aria-label="Search institutions">
+        <button type="submit">Search</button>
+      </form>
+      <ul id="search-results"></ul>
+    </section>
+
+    <section class="card" id="ask">
+      <h2>Ask PANORAFUS.AI</h2>
+      <form id="chat-form" class="row">
+        <input id="chat-input" type="text" placeholder="Ask about Biblical Eschatology, Devotional Prayer, or Global Network..." aria-label="Ask PANORAFUS.AI">
+        <button type="submit">Ask</button>
+      </form>
+      <p id="chat-answer" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Google Play &amp; Apple App Store Readiness</h2>
+      <p class="muted">Packaged with Capacitor (<code>com.seasonedchristianministrychurch.panorafus</code>) and ready for FlutterFire (<code>firebase/flutterfire</code>) integration, Android (<code>.aab</code>), iOS (<code>.ipa</code>), and direct PWA install.</p>
+      <p class="muted">
+        Store Compliance: <a href="/privacy" style="color:var(--accent);">Privacy Policy</a> ·
+        <a href="/.well-known/assetlinks.json" style="color:var(--accent);">Android App Links</a> ·
+        <a href="/.well-known/apple-app-site-association" style="color:var(--accent);">Apple Universal Links</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('install-btn');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.classList.remove('hidden');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    async function loadDashboard() {
+      let data = null;
+      try {
+        const res = await fetch('/api/dashboard');
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+      if (!data) {
+        try {
+          const fallback = await fetch('/api/dashboard.json');
+          if (fallback.ok) data = await fallback.json();
+        } catch (_) {}
+      }
+      if (!data) return;
+      document.getElementById('m-regions').textContent = `${data.trending.activeRegions}/${data.trending.totalRegions}`;
+      document.getElementById('m-institutions').textContent = data.kpis.institutionsIndexed;
+      document.getElementById('m-docs').textContent = data.kpis.documentationFiles;
+      document.getElementById('m-top').textContent = data.trending.topRegion ? data.trending.topRegion.region : '—';
+    }
+
+    document.getElementById('search-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = document.getElementById('search-input').value.trim();
+      const list = document.getElementById('search-results');
+      list.innerHTML = '';
+      try {
+        const res = await fetch(`/api/institutions/search?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        const items = (data.items || []).slice(0, 10);
+        if (!items.length) {
+          list.innerHTML = '<li class="muted">No matching institutions found.</li>';
+          return;
+        }
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = `${item.institution} (${item.country} · ${item.tradition})`;
+          list.appendChild(li);
+        });
+      } catch (_) {
+        list.innerHTML = '<li class="muted">Search requires an active PANORAFUS.AI API server.</li>';
+      }
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = document.getElementById('chat-input').value.trim();
+      const out = document.getElementById('chat-answer');
+      if (!query) return;
+      out.textContent = 'Searching PANORAFUS.AI documentation...';
+      try {
+        const res = await fetch(`/api/chat?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        out.textContent = data.answer || data.error || 'No response available.';
+      } catch (_) {
+        out.textContent = 'Q&A requires an active PANORAFUS.AI API server.';
+      }
+    });
+
+    async function loadPlans() {
+      const list = document.getElementById('plans-list');
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) return;
+        const catalog = await res.json();
+        list.innerHTML = '';
+        (catalog.plans || []).forEach((plan) => {
+          const li = document.createElement('li');
+          const price = plan.amountMinor === 0 ? 'Free' : `$${(plan.amountMinor / 100).toFixed(0)}/mo`;
+          li.textContent = `${plan.name} (${price}) — ${plan.summary}`;
+          list.appendChild(li);
+        });
+      } catch (_) {}
+    }
+
+    loadDashboard();
+    loadPlans();
+  </script>
+</body>
+</html>

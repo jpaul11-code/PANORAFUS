@@ -14,6 +14,7 @@ const {
 } = require('../src/repository-data');
 const { createDashboardSnapshot, generateDashboardFile, generateDashboardMarkdown } = require('../src/dashboard');
 const { createSyndicationSnapshot, mergeSyndicationItems } = require('../src/syndication');
+const { createWorldometerSnapshot, generateWorldometerMarkdown } = require('../src/worldometer');
 const { createServer } = require('../src/server');
 
 const repoRoot = path.resolve(__dirname, '..');
@@ -104,11 +105,47 @@ test('platform API serves health, institution, and chatbot responses', async () 
     assert.equal(region.filterType, 'region');
     assert.ok(region.total > 0);
 
+    const worldometerResponse = await fetch(`http://127.0.0.1:${port}/api/worldometer`);
+    assert.equal(worldometerResponse.status, 200);
+    const worldometer = await worldometerResponse.json();
+    assert.equal(worldometer.service, 'PANORAFUS.AI Worldometer');
+    assert.equal(worldometer.globalCounters.totalRegions, 6);
+    assert.ok(worldometer.globalCounters.institutionsIndexed > 0);
+    assert.equal(worldometer.regions.length, 6);
+
     const chatResponse = await fetch(`http://127.0.0.1:${port}/api/chat?q=What does PANORAFUS say about robotic services?`);
     assert.equal(chatResponse.status, 200);
     const chat = await chatResponse.json();
     assert.ok(chat.answer.includes('PANORAFUS.AI'));
     assert.ok(Array.isArray(chat.citations));
+
+    const pwaResponse = await fetch(`http://127.0.0.1:${port}/app`);
+    assert.equal(pwaResponse.status, 200);
+    const pwaHtml = await pwaResponse.text();
+    assert.ok(pwaHtml.includes('manifest.webmanifest'));
+    assert.ok(pwaHtml.includes('Open Public Access'));
+    assert.ok(pwaHtml.includes('/api/products'));
+
+    const manifestResponse = await fetch(`http://127.0.0.1:${port}/manifest.webmanifest`);
+    assert.equal(manifestResponse.status, 200);
+    const manifest = await manifestResponse.json();
+    assert.equal(manifest.short_name, 'PANORAFUS.AI');
+    assert.equal(manifest.display, 'standalone');
+
+    const privacyResponse = await fetch(`http://127.0.0.1:${port}/privacy`);
+    assert.equal(privacyResponse.status, 200);
+    const privacyHtml = await privacyResponse.text();
+    assert.ok(privacyHtml.includes('Privacy Policy'));
+
+    const assetLinksResponse = await fetch(`http://127.0.0.1:${port}/.well-known/assetlinks.json`);
+    assert.equal(assetLinksResponse.status, 200);
+    const assetLinks = await assetLinksResponse.json();
+    assert.equal(assetLinks[0].target.package_name, 'com.seasonedchristianministrychurch.panorafus');
+
+    const aasaResponse = await fetch(`http://127.0.0.1:${port}/.well-known/apple-app-site-association`);
+    assert.equal(aasaResponse.status, 200);
+    const aasa = await aasaResponse.json();
+    assert.ok(aasa.applinks.details[0].appID.includes('com.seasonedchristianministrychurch.panorafus'));
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
@@ -386,6 +423,13 @@ test('document summary skips PANORAFUS masthead branding sections', () => {
   assert.match(summary, /An Eschatology-Centered Biblical Study of Types, Shadows, and Fulfillment in Jesus Christ/i);
 });
 
+test('capacitor config defines Android and iOS bundle metadata', () => {
+  const capConfig = JSON.parse(fs.readFileSync(path.join(repoRoot, 'capacitor.config.json'), 'utf8'));
+  assert.equal(capConfig.appId, 'com.seasonedchristianministrychurch.panorafus');
+  assert.equal(capConfig.appName, 'PANORAFUS.AI');
+  assert.equal(capConfig.webDir, 'public');
+});
+
 test('dashboard file generation recomputes KPI metrics after writing', { concurrency: false }, () => {
   const dashboardPath = path.join(repoRoot, 'PANORAFUS_DASHBOARD.md');
   const original = fs.readFileSync(dashboardPath, 'utf8');
@@ -429,4 +473,18 @@ test('dashboard file generation recomputes KPI metrics after writing', { concurr
       delete require.cache[dashboardModulePath];
     }
   }
+});
+
+test('worldometer snapshot and markdown include global reading counters', () => {
+  const snapshot = createWorldometerSnapshot(repoRoot);
+  const markdown = generateWorldometerMarkdown(snapshot);
+
+  assert.equal(snapshot.service, 'PANORAFUS.AI Worldometer');
+  assert.equal(snapshot.globalCounters.activeRegions, 6);
+  assert.equal(snapshot.globalCounters.totalRegions, 6);
+  assert.equal(snapshot.globalCounters.languagesSupported, 7);
+  assert.ok(snapshot.globalCounters.institutionsIndexed > 0);
+  assert.ok(snapshot.regions.every((region) => typeof region.sharePercent === 'number'));
+  assert.ok(markdown.includes('PANORAFUS.AI Worldometer'));
+  assert.ok(markdown.includes('/api/worldometer'));
 });
