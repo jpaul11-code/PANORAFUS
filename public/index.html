@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Explore Scripture-centered studies, devotional prayer, and the PANORAFUS.AI global ministry network.">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,11 +16,11 @@
     :root {
       color-scheme: dark;
       --bg: #0f172a;
-      --card: #1e293b;
+      --card: #182743;
       --border: #334155;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
+      --muted: #bdcbe0;
+      --accent: #fbbf55;
       --accent-soft: rgba(245, 158, 11, 0.14);
     }
     * { box-sizing: border-box; }
@@ -29,17 +30,17 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
+      padding: env(safe-area-inset-top) 24px calc(32px + env(safe-area-inset-bottom));
     }
     main {
-      max-width: 820px;
+      max-width: 1100px;
       margin: 0 auto;
     }
     header {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 20px 0 16px;
+      padding: 20px 0;
       border-bottom: 1px solid var(--border);
     }
     header img {
@@ -48,7 +49,7 @@
       border-radius: 12px;
     }
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.15rem;
       margin: 0;
     }
     .subtitle {
@@ -56,6 +57,59 @@
       font-size: 0.9rem;
       margin: 2px 0 0;
     }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .header-copy { flex: 1; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav a { color: var(--text); font-size: 0.9rem; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+      align-items: center;
+      gap: 56px;
+      padding: 78px 0;
+    }
+    .hero h2 {
+      max-width: 13ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: 1.08;
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .hero p { max-width: 55ch; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+    .primary-link {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #17213a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .primary-link:hover { background: #ffcf79; }
+    .hero-art {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      border: 1px solid #526487;
+      border-radius: 50% 50% 4px 4px;
+      background: #1e3a8a;
+    }
+    .hero-art img { width: min(60%, 210px); }
+    .reading { padding: 8px 0 36px; }
+    .reading h2 { font-size: 1.8rem; margin-bottom: 6px; }
+    .reading-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 24px; border-top: 1px solid var(--border); }
+    .reading-links a { padding: 20px 24px 20px 0; color: var(--text); text-decoration: none; }
+    .reading-links a:hover strong { color: var(--accent); }
+    .reading-links strong { display: block; color: var(--accent); font-size: 1.1rem; }
+    .reading-links span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.95rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -110,18 +164,70 @@
     li { margin-bottom: 6px; }
     .hidden { display: none; }
     .muted { color: var(--muted); font-size: 0.9rem; }
+    .card h2 { margin-top: 0; }
+    .card code { overflow-wrap: anywhere; }
+    .row input, .row select { min-width: 0; }
+    @media (max-width: 700px) {
+      body { padding-left: 18px; padding-right: 18px; }
+      header { flex-wrap: wrap; }
+      nav { width: 100%; gap: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 48px 0; }
+      .hero-art { min-height: 220px; }
+      .hero-art img { width: 150px; }
+      .reading-links { grid-template-columns: 1fr; }
+      .reading-links a { border-bottom: 1px solid var(--border); }
+      .row { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <img src="/icons/icon.svg" alt="PANORAFUS.AI logo">
-      <div>
+      <div class="header-copy">
         <h1>PANORAFUS.AI</h1>
         <p class="subtitle">The Pivotal Head of the Global Network · Mobile PWA</p>
       </div>
+      <nav aria-label="Main navigation">
+        <a href="#reading">Read</a>
+        <a href="#directory">Directory</a>
+        <a href="#ask">Ask</a>
+      </nav>
       <button id="install-btn" class="hidden" type="button">Install App</button>
     </header>
+
+    <section class="hero" aria-labelledby="welcome-heading">
+      <div>
+        <h2 id="welcome-heading">The Word of God for all the globe.</h2>
+        <p>Explore Scripture-centered studies and devotional prayer from PANORAFUS.AI and Seasoned Christian Ministry Church.</p>
+        <div class="actions">
+          <a class="primary-link" href="#reading">Explore devotional reading</a>
+          <a href="#directory">Explore the global network &rarr;</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="/icons/icon.svg" alt="">
+      </div>
+    </section>
+
+    <section class="reading" id="reading" aria-labelledby="reading-heading">
+      <h2 id="reading-heading">Begin with the Word</h2>
+      <p class="muted">Read and reflect with these featured studies and prayers.</p>
+      <div class="reading-links">
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/BIBLICAL_ESCHATOLOGY.md">
+          <strong>Biblical Eschatology &rarr;</strong>
+          <span>Explore the study of the last things as revealed in Holy Scripture.</span>
+        </a>
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/DEVOTIONAL_PRAYER.md">
+          <strong>Devotional Prayer &rarr;</strong>
+          <span>Join in prayer and intercession for people around the world.</span>
+        </a>
+        <a href="https://github.com/jpaul11-code/PANORAFUS/blob/main/LIFE_OF_JESUS_CHRIST.md">
+          <strong>The Life of Jesus Christ &rarr;</strong>
+          <span>Read about the life and works of Jesus Christ.</span>
+        </a>
+      </div>
+    </section>
 
     <section class="card">
       <h2>Global Network Reading · Open Public Access</h2>
@@ -162,7 +268,7 @@
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="directory">
       <h2>Search Global Institutions</h2>
       <form id="search-form" class="row">
         <input id="search-input" type="search" placeholder="Search institutions, countries, or traditions..." aria-label="Search institutions">
@@ -171,7 +277,7 @@
       <ul id="search-results"></ul>
     </section>
 
-    <section class="card">
+    <section class="card" id="ask">
       <h2>Ask PANORAFUS.AI</h2>
       <form id="chat-form" class="row">
         <input id="chat-input" type="text" placeholder="Ask about Biblical Eschatology, Devotional Prayer, or Global Network..." aria-label="Ask PANORAFUS.AI">
