@@ -34,7 +34,7 @@ jobs:
             while IFS= read -r url; do
               [[ -z "$url" ]] && continue
               # trim trailing punctuation that may be part of surrounding Markdown syntax
-              url=$(echo "$url" | sed 's/[.,;:!?)]+$//')
+              url=$(echo "$url" | sed -E 's/[.,;:!?)]+$//')
               [[ -z "$url" ]] && continue
               # skip already-checked URLs
               [[ -n "${seen_urls[$url]+_}" ]] && continue
@@ -106,33 +106,41 @@ jobs:
               "_Generated automatically by PANORAFUS.AI Robotic Services._"
             ].join("\n");
 
-            const query = `repo:${owner}/${repo} is:issue is:open in:title "${title}"`;
-            const { data: searchResults } = await github.rest.search.issuesAndPullRequests({
-              q: query,
-              per_page: 5
-            });
-            const existing = searchResults.items.find(
-              (item) => item.title === title && !item.pull_request
-            ) || null;
+            try {
+              const query = `repo:${owner}/${repo} is:issue is:open in:title "${title}"`;
+              const { data: searchResults } = await github.rest.search.issuesAndPullRequests({
+                q: query,
+                per_page: 5
+              });
+              const existing = searchResults.items.find(
+                (item) => item.title === title && !item.pull_request
+              ) || null;
 
-            if (existing) {
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: existing.number,
-                body
-              });
-            } else {
-              await github.rest.issues.create({
-                owner,
-                repo,
-                title,
-                body,
-                labels: []
-              });
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner,
+                  repo,
+                  title,
+                  body,
+                  labels: []
+                });
+              }
+            } catch (error) {
+              if (error.status !== 410 || !/issues (has|have) been disabled/i.test(error.message)) {
+                throw error;
+              }
+              core.warning("GitHub Issues is disabled; broken links are available in the job summary.");
             }
 
       - name: Publish health check summary
+        if: always() && steps.link-check.outcome == 'success'
         shell: bash
         env:
           CHECKED: ${{ steps.link-check.outputs.checked }}
@@ -145,6 +153,8 @@ jobs:
             if [[ "$BROKEN" == "0" ]]; then
               echo "- Status: ✅ All external links healthy"
             else
-              echo "- Status: ⚠️ Broken links detected — see GitHub Issue"
+              echo "- Status: ⚠️ Broken links detected"
+              echo ""
+              cat /tmp/broken_links.txt
             fi
           } >> "$GITHUB_STEP_SUMMARY"
