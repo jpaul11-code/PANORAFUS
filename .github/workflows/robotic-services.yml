@@ -34,7 +34,7 @@ jobs:
             while IFS= read -r url; do
               [[ -z "$url" ]] && continue
               # trim trailing punctuation that may be part of surrounding Markdown syntax
-              url=$(echo "$url" | sed 's/[.,;:!?)]+$//')
+              url=$(echo "$url" | sed -E 's/[.,;:!?)]+$//')
               [[ -z "$url" ]] && continue
               # skip already-checked URLs
               [[ -n "${seen_urls[$url]+_}" ]] && continue
@@ -87,6 +87,12 @@ jobs:
             const repo = context.repo.repo;
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const title = "PANORAFUS.AI Link Health Monitor — Broken Links Detected";
+
+            const { data: repository } = await github.rest.repos.get({ owner, repo });
+            if (!repository.has_issues) {
+              core.notice("GitHub Issues is disabled; broken links are listed in the job summary.");
+              return;
+            }
 
             const body = [
               "## 🔗 PANORAFUS.AI Link Health Report",
@@ -145,6 +151,10 @@ jobs:
             if [[ "$BROKEN" == "0" ]]; then
               echo "- Status: ✅ All external links healthy"
             else
-              echo "- Status: ⚠️ Broken links detected — see GitHub Issue"
+              echo "- Status: ⚠️ Broken links detected"
+              echo ""
+              echo "### Broken Links"
+              echo ""
+              cat /tmp/broken_links.txt
             fi
           } >> "$GITHUB_STEP_SUMMARY"
