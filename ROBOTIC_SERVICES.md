@@ -33,7 +33,7 @@ These services operate continuously across six global regions:
 - Runs on a weekly schedule (every Monday at 08:00 UTC).
 - Scans all `.md` files and the `GLOBALNETWORK` index for external URLs.
 - Attempts an HTTP HEAD request to each URL.
-- Automatically opens a GitHub Issue listing any broken or unreachable links.
+- Lists broken or unreachable links in the job summary, and reports them in a GitHub Issue when issues are enabled.
 - Can be triggered manually via `workflow_dispatch`.
 
 **Scope:** All external URLs in institution indexes (Christian, Islamic, Jewish, Hindu, Buddhist, Other).
